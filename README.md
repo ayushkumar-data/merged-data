@@ -83,13 +83,13 @@ Day 2 can contain applications that already exist in day 1. A plain append would
 
 | Step | Rows |
 |---|---:|
-| Day 1 raw | TODO |
-| Day 1 after cleaning | TODO |
-| Day 2 raw | TODO |
-| Day 2 after cleaning | TODO |
-| Rows inserted by MERGE | TODO |
-| Rows updated by MERGE | TODO |
-| **Final row count** | **TODO** |
+| Day 1 raw | 2136 |
+| Day 1 after cleaning | 2136 |
+| Day 2 raw | 2,133 |
+| Day 2 after cleaning | 2,133 |
+| Rows inserted by MERGE | 2,133 |
+| Rows updated by MERGE | 0 |
+| **Final row count** | **4,269** |
 
 ---
 
