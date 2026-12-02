@@ -1,7 +1,6 @@
 Overview
 
 A small data engineering project that:
-
 Reads loan application files from an Amazon S3 input folder
 Cleans them in Databricks with PySpark
 Merges the second day's file into the first using Delta Lake MERGE
