@@ -97,22 +97,25 @@ Day 2 can contain applications that already exist in day 1. A plain append would
 
 <p align="center">
   <b>Job run graph</b><br>
-  <img src="images/job-run-graph.png" width="85%" alt="Job run graph">
+  <img width="1658" height="570" alt="image" src="https://github.com/user-attachments/assets/79dd898e-1987-44c6-bde9-817605359106" />
+
 </p>
 
 <p align="center">
   <b>Job runs</b><br>
-  <img src="images/job-runs.png" width="70%" alt="Job runs">
+  <img width="1152" height="780" alt="image" src="https://github.com/user-attachments/assets/7e0b1da0-49cd-47f3-a0fe-4766ac82d00f" />
 </p>
 
 <p align="center">
   <b>S3 input folder</b><br>
-  <img src="images/s3-input-files.png" width="85%" alt="S3 input folder">
+  <img width="1883" height="251" alt="image" src="https://github.com/user-attachments/assets/78854339-e525-46cb-9c14-aefd232ac6b8" />
+
 </p>
 
 <p align="center">
   <b>S3 output folder</b><br>
-  <img src="images/s3-output-files.png" width="85%" alt="S3 output folder">
+  <img width="1862" height="287" alt="image" src="https://github.com/user-attachments/assets/b5a6681a-e247-4395-b956-b0a6c7ce6f39" />
+
 </p>
 
 ---
