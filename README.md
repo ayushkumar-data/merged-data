@@ -6,7 +6,7 @@ Cleans them in Databricks with PySpark
 Merges the second day's file into the first using Delta Lake MERGE
 Writes the results to an S3 output folder
 
-The three notebooks run as one Databricks Job with task dependencies:
+The three notebooks run as one Databricks Job with task dependencies
 
 day1-files → day2-files → increment-both-days_files
 
