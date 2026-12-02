@@ -1,6 +1,4 @@
-# Databricks notebook source
-# Databricks notebook source
-# DBTITLE 1,Read day2 file from S3 input folder
+Read day2 file from S3 input folder
 from pyspark.sql.functions import col, trim
 
 df_day2 = (spark.read
