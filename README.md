@@ -101,10 +101,12 @@ Day 2 can contain applications that already exist in day 1. A plain append would
 
 </p>
 
+
 <p align="center">
   <b>Job runs</b><br>
   <img width="1152" height="780" alt="image" src="https://github.com/user-attachments/assets/7e0b1da0-49cd-47f3-a0fe-4766ac82d00f" />
 </p>
+
 
 <p align="center">
   <b>S3 input folder</b><br>
@@ -112,12 +114,20 @@ Day 2 can contain applications that already exist in day 1. A plain append would
 
 </p>
 
+
 <p align="center">
   <b>S3 output folder</b><br>
   <img width="1862" height="287" alt="image" src="https://github.com/user-attachments/assets/b5a6681a-e247-4395-b956-b0a6c7ce6f39" />
 
 </p>
 
+
+<p align="center">
+  <b>S3 output folder output parquet file</b><br>
+ <img width="1891" height="537" alt="image" src="https://github.com/user-attachments/assets/4ac6feab-18dc-4a18-abdf-54b99124950a" />
+
+
+</p>
 ---
 
 ## How to Run
