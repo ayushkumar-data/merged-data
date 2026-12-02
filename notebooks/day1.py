@@ -1,4 +1,4 @@
-# Databricks notebook source
+
 #Reading day1 file from S3 input folder
 df = (spark.read
       .option("header", True)
