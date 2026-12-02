@@ -1,9 +1,17 @@
-Incremental Loan Application Pipeline (Databricks + AWS S3)
+Overview
 
-A small data engineering project that loads loan application files from an Amazon S3 input folder, cleans them in Databricks with PySpark, merges a second day's file into the first using Delta Lake MERGE, and writes the results to an S3 output folder.
+A small data engineering project that:
+
+Reads loan application files from an Amazon S3 input folder
+Cleans them in Databricks with PySpark
+Merges the second day's file into the first using Delta Lake MERGE
+Writes the results to an S3 output folder
+
+The three notebooks run as one Databricks Job with task dependencies:
+
+day1-files → day2-files → increment-both-days_files
 
 Architecture
-
 S3: input-files/day1.csv ──► [day1] clean ──► S3: output-files/load_delta  (Delta)
 S3: input-files/day2.csv ──► [day2] clean ──► S3: output-files/day2_clean  (Delta, staging)
                                                       │
@@ -11,24 +19,23 @@ S3: input-files/day2.csv ──► [day2] clean ──► S3: output-files/day2_
                                                       │
                                                       ▼
                                       S3: output-files/final_parquet  (Parquet)
-
-The three notebooks run as one Databricks Job with task dependencies: day1-files → day2-files → increment-both-days_files.
-
-Tech stack
-Databricks (serverless compute), PySpark, Delta Lake
-AWS S3 (input and output folders)
-Python
-What each notebook does
+Tech Stack
+Area	Tools
+Compute	Databricks (serverless)
+Processing	PySpark, Python
+Storage format	Delta Lake, Parquet
+Cloud storage	AWS S3 (input and output folders)
+Notebooks
 Notebook	What it does
-day1.py	Reads day1.csv, strips spaces from column names, trims text values, drops rows with a missing loan_id, removes duplicate loan_ids, and writes the result as a Delta table.
+day1.py	Reads day1.csv, strips spaces from column names, trims text values, drops rows with a missing loan_id, removes duplicate loan_ids, and writes a Delta table.
 day2.py	Applies the same cleaning to day2.csv and writes it to a staging Delta folder (day2_clean).
-merge-day1-day2.py	Merges the cleaned day 2 data into the day 1 Delta table on loan_id (updates existing loans, inserts new ones), prints the insert and update counts, and exports the final data as Parquet.
-Data cleaning rules
+merge-day1-day2.py	Merges the cleaned day 2 data into the day 1 table on loan_id (updates existing loans, inserts new ones), prints the insert and update counts, and exports the final data as Parquet.
+Data Cleaning Rules
 Column names: leading and trailing spaces removed
 Text values: leading and trailing spaces trimmed
-Rows with a null loan_id are dropped
-Duplicate loan_ids are removed (one row per loan)
-Why MERGE instead of a plain append
+Missing keys: rows with a null loan_id are dropped
+Duplicates: one row kept per loan_id
+Why MERGE and Not a Plain Append
 
 Day 2 can contain applications that already exist in day 1. A plain append would create duplicate rows. MERGE matches on loan_id, so existing loans are updated and only new loans are inserted.
 
@@ -42,25 +49,23 @@ Rows inserted by MERGE	TODO
 Rows updated by MERGE	TODO
 Final row count	TODO
 Screenshots
-
-Job run graph Job runs S3 input folder S3 output folder
-
-How to run
-Create an S3 bucket with input-files/ and output-files/ folders and upload day1.csv and day2.csv.
+<p align="center"> <b>Job run graph</b><br> <img src="images/job-run-graph.png" width="85%" alt="Job run graph"> </p> <p align="center"> <b>Job runs</b><br> <img src="images/job-runs.png" width="70%" alt="Job runs"> </p> <p align="center"> <b>S3 input folder</b><br> <img src="images/s3-input-files.png" width="85%" alt="S3 input folder"> </p> <p align="center"> <b>S3 output folder</b><br> <img src="images/s3-output-files.png" width="85%" alt="S3 output folder"> </p>
+How to Run
+Create an S3 bucket with input-files/ and output-files/ folders, and upload day1.csv and day2.csv.
 Give Databricks access to the bucket through an IAM role (no access keys in the code).
 Import the three notebooks into a Databricks workspace.
 Replace the bucket name in the S3 paths with your own.
-Create a Job with three tasks in this order: day1, day2, merge-day1-day2, and run it.
-Data source
+Create a Job with three tasks in this order: day1, day2, merge-day1-day2, then run it.
+Data Source
 
 The loan data comes from a public loan approval dataset on Kaggle, split into two files to simulate daily loads. The data is not included in this repo.
 
-Limitations and next steps
+Limitations and Next Steps
 Validation only covers loan_id (null and duplicate checks). Business rules such as negative loan amounts or invalid credit scores are not checked yet.
 No rejected-records table yet.
-Schema is inferred (inferSchema). An explicit schema would be safer in production.
+The schema is inferred (inferSchema). An explicit schema would be safer in production.
 No schedule, because only two files exist. A schedule makes sense once files arrive daily.
-Planned: add a rejected-records folder, a data quality log, and an explicit schema.
+Planned: a rejected-records folder, a data quality log, and an explicit schema.
 Author
 
 Ayush Kumar | LinkedIn
