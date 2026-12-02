@@ -1,4 +1,4 @@
-Read day2 file from S3 input folder
+#Reading day2 file from S3 input folder
 from pyspark.sql.functions import col, trim
 
 df_day2 = (spark.read
@@ -9,7 +9,6 @@ df_day2 = (spark.read
 raw_count = df_day2.count()
 print("Day2 raw rows:", raw_count)
 
-# COMMAND ----------
 
 # Cleaning column names (removing leading and trailing spaces)
 df_day2 = df_day2.toDF(*[c.strip() for c in df_day2.columns])
