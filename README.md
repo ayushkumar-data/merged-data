@@ -3,6 +3,7 @@ Incremental Loan Application Pipeline (Databricks + AWS S3)
 A small data engineering project that loads loan application files from an Amazon S3 input folder, cleans them in Databricks with PySpark, merges a second day's file into the first using Delta Lake MERGE, and writes the results to an S3 output folder.
 
 Architecture
+
 S3: input-files/day1.csv ──► [day1] clean ──► S3: output-files/load_delta  (Delta)
 S3: input-files/day2.csv ──► [day2] clean ──► S3: output-files/day2_clean  (Delta, staging)
                                                       │
